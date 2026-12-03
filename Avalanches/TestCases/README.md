@@ -18,3 +18,7 @@ Example:
 | 328 | 1034 | 1530 | 2489 |   |
 | 379 | 1124 | 7254 | 3574 | 6581 |
 
+
+## Contributing
+
+Before changing code here, read the [Contributing Guide](../../CONTRIBUTING.md), which covers our coding conventions and style guide.

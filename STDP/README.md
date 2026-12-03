@@ -14,3 +14,7 @@ STDP Analysis Workflow Diagram from Vanessa Arndorfer's Thesis "Network Behavior
 (STDP) in Simulated Neural Networks," University of Washington, 2025
 
 ![STDP Data Analysis Workflow](STDP_data_analysis.png)
+
+## Contributing
+
+Before changing code here, read the [Contributing Guide](../CONTRIBUTING.md), which covers our coding conventions and style guide.

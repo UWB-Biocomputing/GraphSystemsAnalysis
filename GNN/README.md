@@ -95,3 +95,7 @@ The main scripts in this directory implement the above workflow:
   - `node_mask.pt` – node-level saliency scores
   - `edge_mask.pt` – edge-level saliency scores
 
+
+## Contributing
+
+Before changing code here, read the [Contributing Guide](../CONTRIBUTING.md), which covers our coding conventions and style guide.

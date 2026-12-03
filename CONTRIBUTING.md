@@ -1,41 +1,313 @@
-# Contributing to The Graph Systems Analysis Project
+# Contributing to the Graph Systems Analysis Project
 
-Thank you for your interest in our project. This project operates with an [Apache 2.0 license](../../LICENSE) which provides wide reusability and adaptability, under the proviso of citing the originators and maintaining provenance information.
+Thank you for your interest in our project. This project operates with an [Apache 2.0 license](LICENSE), which provides wide reusability and adaptability, under the proviso of citing the originators and maintaining provenance information.
 
-## External from the Intelligent Networks Lab
-For people outside of the [UW Bothell Intelligent Networks laboratory](http://depts.washington.edu/biocomp/) (INL), we use a [fork and pull development model](https://help.github.com/articles/about-collaborative-development-models/). If you're interested in adapting this project for your own use, then please feel free to make your own copy of this repository and adapt it to your work. We would be greatly interested to learn about what you do, potentially incorporating your work back into this main repository. *Please cite us in your work*; the repository [README](README.md) has a DOI for that purpose.
+This guide covers how to contribute, the conventions all code in this repository follows, and the style rules for each language we use (MATLAB, Python, and C++). Pull requests are reviewed against it.
 
-If you're making modifications that you'd like to be merged into our code base, then please see the Workflow section, below. When unsure, contact us ahead of time.
+## Contents
 
-## For the Intelligent Networks Lab
-For UW Bothell students interested in working in the INL, we use a [shared repository development model](https://help.github.com/articles/about-collaborative-development-models/). If you're interested in contributing directly to this project, then please contact [Prof. Michael Stiber](mailto:stiber@uw.edu) and read the information below.
+- [Who can contribute](#who-can-contribute)
+- [Workflow](#workflow)
+- [Coding conventions](#coding-conventions) (all languages)
+- [Style guide](#style-guide): [MATLAB](#matlab), [Python](#python), [C++](#c)
+- [Documenting your work](#documenting-your-work)
+
+## Who can contribute
+
+### External to the Intelligent Networks Lab
+
+For people outside of the [UW Bothell Intelligent Networks Laboratory](http://depts.washington.edu/biocomp/) (INL), we use a [fork and pull development model](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/getting-started/about-collaborative-development-models). If you're interested in adapting this project for your own use, please feel free to make your own copy of this repository and adapt it to your work. We would be greatly interested to learn about what you do, and we may incorporate your work back into this main repository. *Please cite us in your work*; the repository [README](README.md) has a DOI for that purpose.
+
+If you're making modifications that you'd like to be merged into our code base, then please see the [Workflow](#workflow) section, below. When unsure, contact us ahead of time.
+
+### For the Intelligent Networks Lab
+
+For UW Bothell students interested in working in the INL, we use a [shared repository development model](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/getting-started/about-collaborative-development-models). If you're interested in contributing directly to this project, then please contact [Prof. Michael Stiber](mailto:stiber@uw.edu) and read the information below.
 
 ## Workflow
 
-- Please read up on Github basics (including [Managing your work on GitHub](https://help.github.com/categories/managing-your-work-on-github/)).
-- Seek the guidance of more senior lab members regarding how to get started. 
-- Please ***DO NOT WORK DIRECTLY ON THE MASTER BRANCH*** (yes, there are exceptions, but they are few and far between). 
-- Instead, please follow the lab workflow that follows.
+- Please read up on GitHub basics (including [GitHub Issues](https://docs.github.com/en/issues/tracking-your-work-with-issues) and [pull requests](https://docs.github.com/en/pull-requests)).
+- Seek the guidance of more senior lab members regarding how to get started.
+- If you use an AI coding assistant, it should pick up the repository's instructions in [AGENTS.md](AGENTS.md) (Claude Code reads them through `.claude/CLAUDE.md`, and GitHub Copilot through `.github/copilot-instructions.md`). You are still responsible for checking that its code follows this guide and works.
+- Please ***DO NOT WORK DIRECTLY ON THE MASTER BRANCH*** (yes, there are exceptions, but they are few and far between).
+- Instead, please follow the lab workflow below.
 
-0. Review our [Coding Conventions](https://uwb-biocomputing.github.io/Graphitti/BGDocs/codingConventions.html) (*note: this currently links to our C++ conventions; we need to add MATLAB and Python conventions to this repo*). Your work will be rejected if it doesn't conform.
+1. Review the [coding conventions](#coding-conventions) and [style guide](#style-guide) below. Your work will be rejected if it doesn't conform.
 
-1. Your work should be in response to one or more issues. If you are planning to work on something that is a small part of an existing issue, then likely that issue is a placeholder "umbrella" that was generated in lieu of thinking through all related details. In that case, now is the time for you to think it through and break that issue down into actionable items — new issues that partially or completely replace the umbrella.
+2. Your work should be in response to one or more issues. If you are planning to work on something that is a small part of an existing issue, then likely that issue is a placeholder "umbrella" that was generated in lieu of thinking through all related details. In that case, now is the time for you to think it through and break that issue down into actionable items: new issues that partially or completely replace the umbrella. When you create an issue, check that it isn't a duplicate, give it a short title that starts with a verb ("Add ...", "Fix ..."), and describe what needs to be done.
 
-2. The issue(s) you are working on should be part of a project for the current quarter. If not, make it so. Assign yourself to those issue(s) and move them from "To do" to "In progress".
+3. The issue(s) you are working on should be part of a project for the current quarter. If not, make it so. Assign yourself to those issue(s) and move them from "To do" to "In progress".
 
-3. Create a new feature branch for your work. If the branch is in response to a single issue, then you can name the branch accordingly, i.e., "issue-3141"; otherwise, just give it a logical name. Add a comment to the issue(s) including a link to the feature branch.
+4. Create a new feature branch for your work. Start the branch name with the issue number, followed by a short description in lowercase words separated by hyphens, e.g., `issue-3141-burst-speed-units`. Add a comment to the issue(s) with a link to the feature branch.
 
-4. Make changes to the feature branch (commit/push).
+5. Make changes to the feature branch (commit/push). Write commit messages with a short summary line in the imperative ("Add unit labels to burst speed plots"), followed, if needed, by a blank line and an explanation of *why* you made the change.
 
-5. Create a pull request for your branch (read more about [pull requests](http://help.github.com/pull-requests/)). You may choose to do this early in your work on the branch or later. Link the issue(s) you're working on to this pull request.
+6. Create a pull request for your branch, to merge into `master`. You may choose to do this early in your work on the branch or later. Link the issue(s) you're working on to this pull request, and fill in the pull request template's checklist.
 
-6. Before requesting a review of your pull request, *check that your haven't broken anything*.
+7. Before requesting a review of your pull request, *check that you haven't broken anything*. This repository has no automated tests, so rerun the code you changed, and any code that uses its outputs, on a small dataset (for example, the files in [`ESCS/test-data`](ESCS/test-data) or the synthetic data generated by [`Avalanches/TestCases`](Avalanches/TestCases)). Compare the results with what the code produced before your change. Say in the pull request what you ran.
 
-7. Request a review of your pull request. If you have a designated reviewer, ask that person; otherwise, ask Prof. Stiber or ask during a lab meeting who should review your pull request. You should see the linked issue(s) automatically move to "Review in progress" in the project when you request the review, and to "Reviewer approved" when approved.
+8. Request a review of your pull request. If you have a designated reviewer, ask that person; otherwise, ask Prof. Stiber or ask during a lab meeting who should review your pull request. You should see the linked issue(s) automatically move to "Review in progress" in the project when you request the review, and to "Reviewer approved" when approved.
 
-8. When your pull request is approved, you can merge it. You should see that the relevant issues automatically move to "Done" in the project.
+9. When your pull request is approved, you can merge it. You should see that the relevant issues automatically move to "Done" in the project.
 
-9. Once you've verified that the merge is done, you can delete your feature branch.
+10. Once you've verified that the merge is done, you can delete your feature branch.
 
-***Please document what you've done***, not only in your commit messages but also with useful comments in code and via changes to the github pages content in the docs directory.
+***Please document what you've done***, not only in your commit messages but also with useful comments in code and in the README of each directory you change. See [Documenting your work](#documenting-your-work).
 
+## Coding conventions
+
+These conventions apply to every language in the repository. Much of this code is run months or years later, by someone else, on a dataset its author never saw. Most of these rules are about making that work.
+
+### Make code reusable, not tied to one dataset
+
+- Pass the paths of input files and directories as arguments. Don't hard-code a path to a particular dataset or to your own machine inside a function. An example path in a help comment is fine (and useful).
+- Put tunable parameters (bin widths, window lengths, thresholds, grid sizes) in one place: either as arguments with documented defaults, or as named, commented variables at the top of the function. Don't bury numbers like `100` or `10000` in the middle of a calculation; give them names (`nNeurons`, `timestepsPerBin`).
+- Write functions rather than scripts that rely on variables already being in the workspace. In Python, put the work in functions and call them from a `main()` guarded by `if __name__ == "__main__":`.
+
+### Document inputs, outputs, units, and indexing
+
+Every source file starts with a header comment (see the language sections below for the exact form) that says:
+
+- what the code does, and where it fits in its directory's workflow;
+- how to call it;
+- every input, including its type, shape, and meaning;
+- every output, *including every file it writes*, with the file name and format;
+- the author(s), the date, and a short history of significant updates.
+
+Two details cause most of the bugs in this kind of code, so state them explicitly wherever they apply:
+
+- **Units.** Say what unit every time and distance quantity is in: seconds, milliseconds, simulation timesteps, or time bins (and how big a bin is). Graphitti's simulation timestep is 0.1 ms by default, and much of our code uses 10 ms bins (100 timesteps); never leave a reader to guess which one a variable holds. The same goes for space: grid cells, neuron index, or physical units.
+- **Index base.** Graphitti writes zero-based vertex (neuron) IDs; MATLAB arrays are one-based. Any function that accepts or returns IDs must say which base it uses, and should convert in exactly one place, near where the data is read.
+
+Also say which simulator output the code expects (the Graphitti version or release, and the file format: HDF5, XML, GraphML), since these formats change over time. [`ESCS/README.md`](ESCS/README.md) is a good example.
+
+### Treat data files carefully
+
+- Don't modify simulation output files in place, unless that is the whole purpose of the code and its header says so prominently.
+- Before writing an output file that took a long time to compute, check whether it already exists and stop (or require an explicit "overwrite" option) rather than silently replacing it. [`getSpikeTimes.m`](DataReorganization/matlab/getSpikeTimes.m) does this.
+- Prefer one structured file (`.mat`, `.h5`, `.npz`, `.pt`) over thousands of small CSV files. Reading and writing many small files is very slow on lab file servers.
+- Build paths with `fullfile` (MATLAB) or `pathlib.Path` (Python), not by joining strings with `'/'`.
+
+### Make results reproducible
+
+- Seed every random number generator you use, and record the seed alongside the results (MATLAB `rng(seed)`, NumPy `np.random.default_rng(seed)`, PyTorch `torch.manual_seed(seed)`).
+- Record what the code needs to run: MATLAB toolboxes, Python packages (in a `requirements.txt` in the directory, or in its README), and compilers or libraries for C++.
+- Every figure that goes into a paper or thesis should be produced by code in this repository, not by manual edits in a figure window.
+
+### Keep the repository clean
+
+- Don't commit data, simulation output, or build products (MEX binaries, executables, object files). Small test datasets are welcome in a `test-data` directory with a README that says where they came from.
+- Don't commit commented-out code or copies of files with a number or date appended (`clustering1.py`, `getWindowData2.m`). Git keeps the history; use a branch to try something new, and delete code that is no longer used.
+- Clear Jupyter notebook outputs before committing, unless the outputs are the point of the notebook (and even then, keep them small). Some of our notebooks are several megabytes because of saved outputs, which makes every clone and diff slower.
+- Keep third-party code in its own subdirectory, together with its license file, and say where it came from in the directory README (as in [`ESCS/str2doubleq`](ESCS/str2doubleq) and [`DataReorganization/C++/cerealSynapticWeightConverter/cereal`](DataReorganization/C++/cerealSynapticWeightConverter/cereal)). Don't reformat or restyle third-party code; it makes updating it much harder.
+
+### Name files for what they do
+
+- Name a file after the function or class it defines, and name functions with a verb that says what they do: `getBurstSpeed`, `plotWeightEvolution`, `extract_subgraphs`.
+- When scripts or notebooks must run in a fixed order, start their names with a two-digit step number (`01_get_training_data.ipynb`, `02_...`), as in [`Avalanches/python/avalanche_and_burst_analysis_2.0`](Avalanches/python/avalanche_and_burst_analysis_2.0).
+- Don't rename existing files just to match these conventions: other code, READMEs, and people's notes refer to them by name. Rename when you are already reworking a file, and update every reference to it.
+
+## Style guide
+
+Some rules are the same for every language:
+
+- Indent with spaces, never tabs. Use Unix line endings (`\n`).
+- Keep lines to 100 characters or fewer.
+- Put a space after commas and around binary and assignment operators: `f(a, b)`, `x = y + 1`, not `f(a,b)`, `x=y+1`. Don't put spaces just inside parentheses: `f(a)`, not `f( a )`.
+- One statement per line.
+- Write comments that explain *why*, or that summarize a block of code; don't restate what a line obviously does. Keep comments up to date when you change the code.
+- Choose descriptive names. Short names (`i`, `n`, `x`) are fine for loop indices and in short, local calculations; anything that lives longer than a few lines deserves a real name.
+
+Existing code doesn't always follow this guide. Follow it for new code, and bring older code into line when you're substantially changing it anyway, not in unrelated pull requests.
+
+### MATLAB
+
+This section is based on Richard Johnson's [MATLAB Programming Style Guidelines](https://www.ee.columbia.edu/~marios/matlab/MatlabStyle1p5.pdf). Read that document for more detail and rationale.
+
+**Naming**
+
+- Variables and functions use camelCase starting with a lowercase letter: `spikeTimes`, `getBurstSpeed`. Avoid underscores in new variable names (`nNeurons`, not `n_neurons`).
+- Named constants are uppercase, with underscores: `MAX_ITERATIONS`, `GRID_SIZE`.
+- Prefix counts with `n`: `nNeurons`, `nBins`, `nBursts`. In nested loops, consider naming indices by what they range over (`iBurst`, `iNeuron`) rather than `i` and `j`.
+- Name logical variables and functions so they read as true/false: `isExcitatory`, `hasOrigin`. Avoid negated names (`isNotFound`), which lead to double negatives.
+- Don't repeat a structure's name in its field names: `burst.start`, not `burst.burstStart`.
+- Don't shadow built-in functions with variable names (`sum`, `max`, `length`, `path`, `head`, `table`). Check with `which name` if unsure.
+- A function file's name must match the name of the function it defines (MATLAB requires this). Keep one public function per file; helper functions used only within that file can be local functions at the end of it.
+
+**Layout**
+
+- Indent with 4 spaces (MATLAB's default). Before committing, select all and use *Smart Indent* (`Ctrl+I`, or `Cmd+I` on macOS) to fix indentation.
+- End every function with `end`, including the main function in a file.
+- Don't put commas or semicolons after `for`, `if`, or `end`.
+- Break long lines with `...` and indent the continuation so it lines up with the expression it continues.
+- Use `%%` section headings to divide long functions or scripts into steps.
+
+**Help text**
+
+Put a help comment block directly after the `function` line; MATLAB's `help` and `doc` commands display it. The first line (the "H1 line") gives the function name in capitals and a one-line summary; `lookfor` searches it. Follow this template:
+
+```matlab
+function [speed, meanSpeed] = getBurstSpeed(frame, origin, xLocs, yLocs)
+% GETBURSTSPEED Compute burst propagation speed, in neurons per ms.
+%
+%   Finds the distance between the burst origin and the neuron with the most
+%   spikes in each time bin, and divides it by the number of bins since the
+%   origin bin.
+%
+%   Syntax: [speed, meanSpeed] = getBurstSpeed(frame, origin, xLocs, yLocs)
+%
+%   Inputs:
+%   frame     - neuron spike counts in a burst: one row per neuron, one
+%               column per 10 ms time bin
+%   origin    - burst origin neuron ID (zero-based, as written by Graphitti)
+%   xLocs     - x location of every neuron, in grid units
+%   yLocs     - y location of every neuron, in grid units
+%
+%   Outputs:
+%   speed     - propagation speed for every bin, in neurons per ms
+%   meanSpeed - mean of speed over the bins used
+%
+%   Files written: none
+%
+% Author:  Jewel Y. Lee (jewel87@uw.edu)
+% Updated: 02/22/2022 Vu T. Tieu: added documentation, removed file reads
+```
+
+Many existing files put this block *above* the `function` line instead. Leave those as they are unless you're already rewriting the file.
+
+**Practices**
+
+- Preallocate arrays that grow in a loop (`counts = zeros(nBins, 1);`).
+- Vectorize where it makes the code clearer or much faster; otherwise, a readable loop is fine.
+- Validate inputs, using an `arguments` block or `validateattributes`, especially for functions that take a long time to run before they'd fail.
+- Don't use `eval`, `global`, or `clear all`/`close all`/`clc` inside functions.
+- Prefer current functions to deprecated ones: `h5read` over `hdf5read`, `readmatrix`/`writematrix` over `csvread`/`csvwrite`/`dlmwrite`, and `histcounts`/`histogram` over `hist`.
+- Give `error` messages that say what was expected and what was found, and include the file name when a file is involved.
+- Label every plot axis, with units. Save figures from code (`exportgraphics` or `saveas`) rather than by hand.
+- Note in the directory README any toolbox the code needs (for example, the Statistics and Machine Learning Toolbox for [`ML/matlab`](ML/matlab)).
+
+### Python
+
+Follow [PEP 8](https://peps.python.org/pep-0008/), the standard Python style guide.
+
+**Naming**
+
+- Functions, variables, and modules (file names) use lowercase with underscores: `load_and_filter_bursts`, `spike_times`, `extract_subgraphs.py`.
+- Classes use CapWords: `SpikeData`, `GCN`. Constants are uppercase with underscores: `GRID_SIZE`.
+
+This differs from our MATLAB and C++ camelCase on purpose: NumPy, pandas, PyTorch, and the Python standard library all use PEP 8 names, and code that mixes `spikeTimes = np.zeros_like(...)` with `spike_times` in the same file is harder to read than code that differs from our C++. Some older scripts (for example, in [`scripts/python`](scripts/python)) use camelCase; leave their names alone unless you're reworking them.
+
+**Formatting**
+
+- Indent with 4 spaces.
+- Use an automatic formatter so nobody has to argue about layout. We recommend [Ruff](https://docs.astral.sh/ruff/): `ruff format --line-length 100 file.py` to format, and `ruff check file.py` to catch common mistakes such as unused imports. [Black](https://black.readthedocs.io/) with `--line-length 100` gives nearly identical results.
+- Group imports in this order, separated by blank lines: standard library, third-party packages, then modules from this repository. Don't use `from module import *`.
+
+**Documentation**
+
+- Start every file with a module docstring that gives its purpose, inputs, outputs (including files written), author, and year, as in [`GNN/Model/train_gcn.py`](GNN/Model/train_gcn.py).
+- Document functions with [NumPy-style docstrings](https://numpydoc.readthedocs.io/en/latest/format.html), with `Parameters` and `Returns` sections, as in [`GNN/Data_Processing/extract_subgraphs.py`](GNN/Data_Processing/extract_subgraphs.py). Include units in parameter descriptions.
+- Add type hints to function signatures: `def bin_spikes(spike_times: np.ndarray, bin_width: int) -> np.ndarray:`.
+
+**Practices**
+
+- Scripts do nothing when imported. Put the work in functions and a `main()`, and parse command-line arguments with `argparse`, so that `python script.py --help` explains how to run it:
+
+  ```python
+  def main() -> None:
+      parser = argparse.ArgumentParser(description="Extract burst-origin subgraphs.")
+      parser.add_argument("burst_file", type=Path, help="CSV file of burst origins")
+      parser.add_argument("--start-tick", type=int, default=0,
+                          help="first simulation timestep to include")
+      args = parser.parse_args()
+      ...
+
+
+  if __name__ == "__main__":
+      main()
+  ```
+
+- Use `pathlib.Path` for file paths.
+- Open files with `with` so they are closed even if an error occurs.
+- Put reusable code in `.py` modules, not only in notebooks, so that other notebooks and scripts can import it (as [`utils.py`](Avalanches/python/avalanche_and_burst_analysis_2.0/utils.py) does for the avalanche notebooks).
+- List the packages a directory needs in a `requirements.txt` there. Pin at least the major version of packages whose interfaces change often, such as `torch` and `torch_geometric`.
+
+**Jupyter notebooks**
+
+- Start each notebook with a Markdown cell that says what it does, what it reads, and what it writes.
+- Put all parameters and file paths in the first code cell.
+- Before committing, restart the kernel and run all cells, so the notebook is known to work from top to bottom, then clear outputs (see [Keep the repository clean](#keep-the-repository-clean)).
+
+### C++
+
+Our C++ follows the conventions of the [Graphitti](https://github.com/UWB-Biocomputing/Graphitti) simulator, described in its [Code Formatting Etiquette](https://uwb-biocomputing.github.io/Graphitti/Developer/codingConventions.html) and [C++ design and coding standards](https://uwb-biocomputing.github.io/Graphitti/Developer/cppStyleGuide.html). In summary:
+
+- Target C++17.
+- Indent with 3 spaces.
+- Use camelCase; class names start with an uppercase letter, and functions and variables start with a lowercase letter.
+- Put the opening brace on the same line for control statements, and on its own line for functions. Always use braces, even for one-line blocks:
+
+  ```c++
+  int countSpikes(const std::vector<Spike> &spikes, int start, int end)
+  {
+     int count = 0;
+     for (const Spike &s : spikes) {
+        if (s.ts >= start && s.ts < end) {
+           count++;
+        }
+     }
+     return count;
+  }
+  ```
+
+- Use `#pragma once` in header files, and `nullptr` rather than `0` or `NULL`.
+- When you write classes, the rest of the Graphitti standards apply (use of `const`, smart pointers, copy and move operations, `override`).
+
+The repository's [`.clang-format`](.clang-format) file is the same as Graphitti's, so you can format a file automatically with `clang-format -i file.cpp` (or by setting clang-format as your editor's formatter). Don't run it on third-party code such as `cereal` or `tqdm.h`.
+
+Document code with [Doxygen](https://www.doxygen.nl/) comments, following Graphitti's [Doxygen style guide](https://github.com/UWB-Biocomputing/Graphitti/blob/master/docs/Doxygen/DoxygenStyleGuide.md): a `/** @file ... @brief ... */` block at the top of each file (with `@author` and `@date`), and `///` comments before functions. [`Avalanches/cpp/spatiotemporal.cpp`](Avalanches/cpp/spatiotemporal.cpp) has a good file header.
+
+Our C++ is mostly standalone analysis programs, so a few more rules apply:
+
+- Use standard headers only. Don't use `#include <bits/stdc++.h>`; it is specific to GCC and doesn't compile with Clang, the default compiler on macOS.
+- Don't put `using namespace std;` in header files.
+- Check command-line arguments, and print a usage message when they're wrong.
+- Put the build command (or a Makefile or `CMakeLists.txt`) next to the code, and the build instructions in the directory README. For MATLAB MEX files, give the `mex` command, as [`ESCS/README.md`](ESCS/README.md) does.
+
+## Documenting your work
+
+Documentation lives next to the code, in a `README.md` in each directory, which GitHub displays when you browse to that directory. Every directory that contains code should have one. When you add code, scripts, inputs, or outputs to a directory, update its README in the same pull request.
+
+A README should answer the questions a new lab member would ask, roughly in this order:
+
+```markdown
+# Burst Speed Analysis
+
+One paragraph: what question this code answers, and what it is used for.
+
+## Inputs
+Which simulation (and Graphitti version or config file) produces the data,
+and which files and formats this code reads.
+
+## Workflow
+Which functions or scripts to run, in what order, with example commands.
+A diagram helps when there are more than a few steps.
+
+## Outputs
+The files and figures produced, and what is in them.
+
+## Requirements
+MATLAB toolboxes, Python packages, compilers.
+
+## References
+The thesis or paper this code was written for.
+```
+
+[`GNN/README.md`](GNN/README.md), [`STDP/README.md`](STDP/README.md), and [`ESCS/README.md`](ESCS/README.md) are good examples.
+
+Some further points:
+
+- When you add a top-level directory, add it to the *Contents* list in the main [README](README.md).
+- Use relative links (`[getBurstSpeed](getBurstSpeed.m)`) to refer to other files in the repository, so the links work in forks and on branches.
+- Put file, function, and variable names in backticks: `getBurstSpeed`.
+- For workflow diagrams, commit an editable source along with the image: a [Mermaid](https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/creating-diagrams) diagram written directly in the README (GitHub renders it), or a draw.io or SVG file. A photo of a whiteboard is a fine start, but nobody else can update it.
