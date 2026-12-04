@@ -11,7 +11,7 @@ There are two ways to define avalanches here:
 
 All of this code starts from a spike list derived from a Graphitti (or older BrainGrid) simulation's HDF5 output:
 
-- `allSpikeTime.csv`: one row per timestep that has any spikes; the first column is the timestep, and the remaining columns are the IDs of the neurons that spiked then. Produced by [`DataReorganization/matlab/getSpikeTimes.m`](../DataReorganization/matlab/getSpikeTimes.m) or by notebook `05_extract_spike_data.ipynb` (below).
+- `allSpikeTime.csv` for the C++ programs: one row per active timestep; the first column is the timestep, and the remaining columns are one-based neuron IDs. Produced by [`DataReorganization/matlab/getSpikeTimes.m`](../DataReorganization/matlab/getSpikeTimes.m). Notebook `05_extract_spike_data.ipynb` instead writes one row per spike (`time_step,xloc,yloc,id,starter`, with zero-based IDs), which is not interchangeable with this grouped format.
 - `allSpikeTimeCount.csv`: timestep and number of spikes at that timestep, also from `getSpikeTimes.m`.
 - For the spatiotemporal code, neuron locations: neurons are laid out on a 100 × 100 grid, and the code computes (x, y) from the neuron ID.
 
