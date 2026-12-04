@@ -26,7 +26,7 @@ This is the oldest code in the repository. It was written for the BrainGrid simu
 Scripts and functions that use the general functions to produce the figures for particular studies; they are unlikely to work "off the shelf" and are mainly useful as examples (issue #4 is about cleaning them up).
 
 - `growth2`: the main single-simulation figure set: raster plot, radii and firing rate histories, final radii and rates on the spatial layout, and burstiness. `growth2a`–`growth6` make further figures (radius growth history, threshold voltage relationships, firing rate and inter-burst interval distributions).
-- `batch` (XML) and `batch_h5` (HDF5): produce the figure set for every simulation in a grid of target rate `tR` and excitatory fraction `fE` values.
+- `batch` (XML) and `batch_h5` (HDF5): take one simulation path without its extension and produce that simulation's figure set. The parameter-sweep loops in both files are commented out.
 - `ca_batch`, `cb_batch`, `cf_batch`: parameter response diagrams of average firing rate, burstiness, and stable-radius fraction across `tR` and `fE`.
 - `radiimovie`: movie of connectivity radius growth.
 
