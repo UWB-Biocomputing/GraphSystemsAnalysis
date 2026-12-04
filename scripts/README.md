@@ -9,7 +9,7 @@ Standalone scripts for preparing simulation output for the analyses elsewhere in
 Recent Graphitti releases record each neuron's spike times in its own HDF5 dataset (`Neuron_0`, `Neuron_1`, ...). Much of the MATLAB code in this repository, including the [`Bursts/`](../Bursts/matlab) workflow, expects the older BrainGrid layout instead. These two scripts add the older datasets to the HDF5 file. **They modify the input file in place**, so work on a copy if you want to keep the original unchanged.
 
 - `getSpikesProbedNeurons.py <h5dir>` adds `spikesProbedNeurons`: a matrix with one column per neuron, holding that neuron's spike times (in timesteps), zero-padded to the length of the longest column.
-- `getSpikesHistory.py <h5dir>` adds `spikesHistory`: the number of spikes in each 10 ms (100-timestep) bin.
+- `getSpikesHistory.py <h5dir>` adds `spikesHistory`, intended to hold spike counts in 10 ms (100-timestep) bins. **Known bug:** it overwrites rather than sums counts from different timesteps in the same bin, so these are not correct bin totals. Fix the binning before using this output for analysis.
 
 `<h5dir>` is the path of the HDF5 file without its `.h5` extension, for example:
 
