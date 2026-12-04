@@ -35,6 +35,8 @@ Some files described in `Contents.m` (for example, `burstiness2.m`, `ca100_batch
 ## Requirements
 
 - MATLAB, and a compiled `readMatrix` MEX function for XML input.
+- Signal Processing Toolbox for the spectrogram in `examples/growth4.m`.
+- Statistics and Machine Learning Toolbox for `normfit` and `normplot` in `examples/growth5.m`.
 
 ## Contributing
 
