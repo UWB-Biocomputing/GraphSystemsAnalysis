@@ -46,7 +46,7 @@ Scripts that read the output of the `cpp/` programs:
 
 - `plotAvalanche.py`: log-log plot of avalanche size vs. probability.
 - `plotMidSizedAvalancheProximity.py`: histogram of how close mid-sized avalanches are to the start and end of bursts.
-- `burstRasterPlot_2dwnoise_final.py`: raster plot of one burst, showing the avalanches in and around it.
+- `burstRasterPlot_2dwnoise_final.py`: raster plot of one burst, showing the avalanches in and around it. Requires a per-spike avalanche `.txt` export, which the current C++ programs do not generate by default (their text-export blocks are commented out); the summary CSV is insufficient.
 
 Input and output paths, and the burst boundaries for the raster plot, are hard-coded at the top of each script; edit them before running.
 
