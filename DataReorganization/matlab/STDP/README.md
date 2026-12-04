@@ -10,3 +10,7 @@ The code consists of the following MATLAB scripts:
 - `calculateCentralityValues.m`: Calculates centrality values and generates scatter and histogram plots for each of them. Run each plot code one at a time as this code can't generate multiple images at a time (there might be a way to do this in MATLAB that I haven't figured it out )
 - `hist_minDistfromBorder_centrality.m`: generates histograms for minimum distance from the border of the network
 
+
+## Contributing
+
+Before changing code here, read the [Contributing Guide](../../../CONTRIBUTING.md), which covers our coding conventions and style guide.

@@ -34,3 +34,7 @@ struct that can then be processed and used to generate figures.
 by `readXmlFile`.
 * __`ringTimeHist`:__ creates a histogram from a vector containing a list of
 ring times.
+
+## Contributing
+
+Before changing code here, read the [Contributing Guide](../CONTRIBUTING.md), which covers our coding conventions and style guide.
