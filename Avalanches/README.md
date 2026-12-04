@@ -79,7 +79,7 @@ A numbered series of Jupyter notebooks (2019) that extract spike data, look at s
 
 ## Requirements
 
-- C++: GCC with C++11 or later.
+- C++: GCC with C++17 support; compile the current `cpp/` programs with `-std=c++17`.
 - Python: `numpy`, `pandas`, `matplotlib`, `h5py`, `scikit-learn`, `tqdm`, and Jupyter for the notebooks.
 - MATLAB: base MATLAB only (`avalancheplot.m` fits lines to log-transformed data with `\`).
 
