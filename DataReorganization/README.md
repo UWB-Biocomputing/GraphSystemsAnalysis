@@ -22,7 +22,7 @@ The usual order is:
 
 Utility functions:
 
-- `getH5datasetSize(h5dir, dataset)`: size of an HDF5 dataset (`getH5datasetSizeNew` takes the file name instead).
+- `getH5datasetSize(h5dir, dataset)`: size of an HDF5 dataset. `getH5datasetSizeNew` also takes the simulation file's path without `.h5`.
 - `readSpikesProbedNeurons` and `readSpikesProbedNeuronsChunk`: read part of `spikesProbedNeurons`, to avoid running out of memory.
 - `getMeanISI(h5dir, p)`: mean interspike interval, in timesteps, for a population of `p` neurons.
 - `getDistances(n1s, n2s, xlocs, ylocs)`: distances between pairs of neurons. Neuron indices are MATLAB one-based; locations are zero-based grid coordinates.
