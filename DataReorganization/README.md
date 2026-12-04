@@ -16,7 +16,7 @@ Most MATLAB functions here take an argument `h5dir`: the path of the simulation'
 
 The usual order is:
 
-1. `getSpikeTimes(h5dir)` converts `spikesProbedNeurons` into `allSpikeTime.csv` (each row: a timestep, then the IDs of the neurons that spiked at it) and `allSpikeTimeCount.csv` (timestep, number of spikes). It refuses to overwrite existing files. `getSpikeTimes2` does the same while reading the HDF5 file in chunks, for files too big for memory.
+1. `getSpikeTimes(h5dir)` converts `spikesProbedNeurons` into `allSpikeTime.csv` (each row: a timestep, then the one-based IDs of the neurons that spiked at it) and `allSpikeTimeCount.csv` (timestep, number of spikes). It refuses to overwrite existing files. `getSpikeTimes2` reads the HDF5 file in chunks and writes `allSpikeTime2.csv` and `allSpikeTimeCount2.csv`; copy or rename these to the unsuffixed names before continuing, without overwriting existing results.
 2. `getWindows(h5dir)` groups spikes into avalanches using the mean interspike interval, and writes `allAvalanche.csv` and `allBurst.csv` (avalanches large enough to be bursts, with inter-burst intervals).
 3. `makeAllSequence` and `makeSequence` turn windows of spikes before bursts into (t, x, y) sequences for machine learning; see [`ML/`](../ML).
 
