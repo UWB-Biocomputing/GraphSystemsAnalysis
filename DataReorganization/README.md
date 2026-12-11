@@ -27,7 +27,7 @@ Utility functions:
 - `getMeanISI(h5dir, p)`: mean interspike interval, in timesteps, for a population of `p` neurons.
 - `getDistances(n1s, n2s, xlocs, ylocs)`: distances between pairs of neurons. Neuron indices are MATLAB one-based; locations are zero-based grid coordinates.
 - `getPartialSeq(data, window, gap)`: take a sub-window of a (t, x, y) sequence, with times relative to its first spike. Used by the `ML/` code.
-- `getWindowData`, `getWindowData2`, `getTimeStepSpikes`: earlier (2017–18) versions of the window and spike-time extraction, with input file names hard-coded. `getTimeStepSpikes.m` has a typo on its first line (`funciton`) and won't run as is.
+- `getWindowData` and `getWindowData2` are earlier window extraction routines with hard-coded input file names.
 
 ### `matlab/STDP/`: network structure after STDP
 
